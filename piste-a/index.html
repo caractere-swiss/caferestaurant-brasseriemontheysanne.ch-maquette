@@ -47,7 +47,6 @@
           </svg>
           <p class="distinction__texte">
             <span class="distinction__titre">Prix TripAdvisor 2026</span>
-            <span class="a-confirmer">libellé à confirmer</span>
           </p>
         </div>
       </div>
@@ -67,8 +66,6 @@
           <svg class="reassurance__laurier" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><use href="#laurier"></use></svg>
           <h2 id="titre-avis" class="reassurance__titre">Prix TripAdvisor 2026</h2>
         </div>
-        <p class="reassurance__mention"><span class="a-confirmer">libellé à confirmer</span></p>
-        <p class="reassurance__texte">Le libellé exact de la distinction sera repris tel que communiqué par la maison.</p>
       </div>
       
     </div>
@@ -215,11 +212,15 @@
       <div class="chapitre" aria-hidden="true"><span class="chapitre__filet"></span><span class="chapitre__numero">V</span><span class="chapitre__filet"></span></div>
       <p class="surtitre surtitre--sombre">Une table pour vous</p>
       <h2 id="titre-reserver" class="reserver__titre">Réserver</h2>
-      <p class="reserver__texte">Une table pour midi ou pour le soir : réservez par téléphone.</p>
-      <p class="reserver__action">
-        <a class="bouton bouton--clair bouton--grand" href="#infos" aria-describedby="canal">Réserver une table</a>
-      </p>
-      <p class="reserver__canal"><span id="canal">Réservation par téléphone au 024 471 93 33</span></p>
+      <p class="reserver__texte">Choisissez la date, l'heure et le nombre de personnes, ou appelez-nous au 024&nbsp;471&nbsp;93&nbsp;33.</p>
+      <form class="reservation" id="simulation" action="#simulation" method="get">
+        <div class="champ"><label for="res-date">Date</label><input id="res-date" type="date" value="2026-12-11"></div>
+        <div class="champ"><label for="res-heure">Heure</label><input id="res-heure" type="time" value="19:30"></div>
+        <div class="champ"><label for="res-personnes">Nombre de personnes</label><input id="res-personnes" type="number" inputmode="numeric" min="1" max="20" value="2"></div>
+        <button class="bouton bouton--clair bouton--grand" type="submit">Réserver une table</button>
+        <p class="reservation__note">Préversion&nbsp;: la réservation en ligne est simulée, aucune demande n'est envoyée.</p>
+        <p class="reservation__retour" role="status"><strong>Réservation simulée.</strong> Sur le site final, votre demande partira à cette étape.</p>
+      </form>
     </div>
   </section>
 

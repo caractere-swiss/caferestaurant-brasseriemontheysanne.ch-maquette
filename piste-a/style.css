@@ -555,3 +555,13 @@ html { scroll-padding-top: 8rem; }
 @media (max-width: 48rem) { .reassurance { padding-bottom: 6rem; } }
 
 .preversion{margin:0;padding:.5rem 1rem;text-align:center;background:#0e2318;color:#f4efe4;font:500 .9rem/1.4 'DM Sans',sans-serif}
+
+.reservation { display: grid; gap: 1rem; max-width: 26rem; margin: 0 auto; text-align: left; }
+.reservation .champ { display: grid; gap: .375rem; }
+.reservation label { font-size: .9375rem; letter-spacing: .08em; text-transform: uppercase; color: var(--sauge); }
+.reservation input { width: 100%; min-height: 48px; padding: .625rem .875rem; font: inherit; color: var(--ivoire); background-color: rgba(244, 239, 228, .08); border: 1px solid rgba(244, 239, 228, .45); border-radius: 2px; color-scheme: dark; }
+.reservation input:focus-visible { outline: 3px solid var(--sauge); outline-offset: 2px; }
+.reservation .bouton { width: 100%; margin-top: .375rem; }
+.reservation__note { margin: 0; font-size: .9375rem; color: var(--sauge); text-align: center; }
+.reservation__retour { display: none; margin: 0; padding: .75rem 1rem; text-align: center; color: var(--ivoire); border: 1px solid var(--sauge); }
+.reservation:target .reservation__retour { display: block; }
