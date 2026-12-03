@@ -1275,3 +1275,6 @@ body:has(.bande__pause:checked) .ouverture::before { animation-play-state: pause
     -webkit-text-fill-color: currentColor;
   }
 }
+
+/* Logo Tripadvisor (repris du site actuel) sur plaque claire */
+.gages .gage-logo img { display: block; width: auto; height: 4.25rem; background: #f4efe4; border-radius: 6px; padding: .25rem .6rem; }
