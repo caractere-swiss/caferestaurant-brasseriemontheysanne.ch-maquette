@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="fr-CH">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#07140D">
+<title>Contact et réservation · Brasserie Montheysanne · préversion</title>
+<meta name="description" content="Contact et réservation à la Brasserie Montheysanne, Monthey : formulaire, téléphone 024 471 93 33, adresse et horaires.">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<svg width="0" height="0" class="reserve-svg" aria-hidden="true" focusable="false">
+  <symbol id="etoile" viewBox="0 0 24 24"><path d="M12 0c.7 6.9 4.4 10.6 12 12-7.6 1.4-11.3 5.1-12 12-.7-6.9-4.4-10.6-12-12C7.6 10.6 11.3 6.9 12 0z"/></symbol>
+  <symbol id="fleche" viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+</svg>
+
+<a class="evitement" href="#contenu">Aller au contenu</a>
+
+<p class="preversion"><strong>Préversion</strong> <span>Maquette de travail<span class="preversion__suite">, textes et photos à valider</span></span></p>
+
+<header class="entete">
+  <div class="entete__int">
+    <details class="menu">
+      <summary class="menu__bouton">
+        <span class="menu__traits" aria-hidden="true"></span>
+        <span class="menu__mot">Menu</span>
+      </summary>
+      <nav class="menu__panneau" aria-label="Menu principal">
+        <ul>
+          <li><a href="index.html"><svg class="etoile" aria-hidden="true" focusable="false"><use href="#etoile"/></svg>Accueil</a></li>
+          <li class="menu__groupe">
+            <details class="sousmenu">
+              <summary class="sousmenu__bouton"><svg class="etoile" aria-hidden="true" focusable="false"><use href="#etoile"/></svg>Menu</summary>
+              <ul class="sousmenu__liste">
+                <li><a href="carte.html#carte">La carte</a></li>
+                <li><a href="carte.html#desserts">Desserts</a></li>
+              </ul>
+            </details>
+          </li>
+          <li><a href="plats-du-jour.html"><svg class="etoile" aria-hidden="true" focusable="false"><use href="#etoile"/></svg>Plats du jour</a></li>
+          <li><a href="fetes.html"><svg class="etoile" aria-hidden="true" focusable="false"><use href="#etoile"/></svg>Menus de fêtes</a></li>
+          <li><a href="reserver.html#horaires"><svg class="etoile" aria-hidden="true" focusable="false"><use href="#etoile"/></svg>Horaires</a></li>
+          <li><a href="reserver.html#contact" aria-current="page"><svg class="etoile" aria-hidden="true" focusable="false"><use href="#etoile"/></svg>Contact</a></li>
+        </ul>
+      </nav>
+    </details>
+
+    <a class="logo" href="index.html" aria-label="Brasserie Montheysanne, accueil">
+      <img src="logo.svg" alt="Café Restaurant Brasserie Montheysanne" width="588" height="235">
+    </a>
+
+    <div class="entete__droite">
+      <a class="bouton bouton--filet bouton--petit entete__carte" href="carte.html">Carte</a>
+      <a class="bouton bouton--or bouton--petit" href="reserver.html#contact">Réserver</a>
+    </div>
+  </div>
+</header>
+
+<main id="contenu">
+  <section class="section reserver page-tete" id="contact" aria-labelledby="titre-reserver">
+    <div class="cadre">
+      <div class="invitation">
+        <div class="invitation__texte">
+          <p class="surtitre">Contact et réservation</p>
+          <h1 class="titre" id="titre-reserver">Réservez <em>votre table.</em></h1>
+          <p class="chapeau chapeau--gauche">Remplissez la demande ou appelez-nous. Pour les menus de fêtes, la réservation est vivement conseillée.</p>
+          <p class="invitation__numero"><span class="invitation__role">Par téléphone</span><a href="tel:+41244719333">024&nbsp;471&nbsp;93&nbsp;33</a></p>
+          <p class="invitation__courriel"><span class="invitation__role">Par courriel</span><a href="mailto:info@brasserie-montheysanne.ch">info@brasserie-montheysanne.ch</a></p>
+        </div>
+
+        <form class="reservation" id="simulation" action="#simulation" method="get">
+          <svg class="etoile reservation__etoile" aria-hidden="true" focusable="false"><use href="#etoile"/></svg>
+          <div class="champ-duo">
+          <div class="champ">
+            <label for="res-prenom">Prénom</label>
+            <input id="res-prenom" type="text" autocomplete="given-name" required>
+          </div>
+          <div class="champ">
+            <label for="res-nom">Nom</label>
+            <input id="res-nom" type="text" autocomplete="family-name" required>
+          </div>
+          </div>
+          <div class="champ">
+            <label for="res-tel">Téléphone</label>
+            <input id="res-tel" type="tel" autocomplete="tel" inputmode="tel" required>
+          </div>
+          <div class="champ">
+            <label for="res-email">Courriel</label>
+            <input id="res-email" type="email" autocomplete="email" required>
+          </div>
+          <div class="champ-duo champ-duo--empile">
+          <div class="champ">
+            <label for="res-date">Date souhaitée</label>
+            <input id="res-date" type="date" required>
+          </div>
+          <div class="champ">
+            <label for="res-heure">Heure souhaitée</label>
+            <span class="champ__aide" id="res-aide">Lundi et dimanche : midi seulement.</span>
+            <select id="res-heure" required aria-describedby="res-aide">
+              <option value="" selected disabled>Choisir</option>
+              <optgroup label="Midi : 12:00 à 13:30"><option>12:00</option><option>12:30</option><option>13:00</option><option>13:30</option></optgroup>
+              <optgroup label="Soir : 18:00 à 21:30"><option>18:00</option><option>18:30</option><option>19:00</option><option>19:30</option><option>20:00</option><option>20:30</option><option>21:00</option><option>21:30</option></optgroup>
+            </select>
+          </div>
+          </div>
+          <div class="champ">
+            <label for="res-personnes">Nombre de personnes</label>
+            <select id="res-personnes" required>
+              <option value="" selected disabled>Choisir</option>
+              <option value="1">1 personne</option><option value="2">2 personnes</option><option value="3">3 personnes</option><option value="4">4 personnes</option><option value="5">5 personnes</option><option value="6">6 personnes</option>
+              <option value="7+">7 personnes et plus : appelez-nous</option>
+            </select>
+          </div>
+          <div class="champ">
+            <label for="res-message">Message ou demande particulière</label>
+            <textarea id="res-message" rows="4"></textarea>
+          </div>
+          <button class="bouton bouton--or" type="submit">Envoyer ma demande de réservation</button>
+          <p class="reservation__note">Préversion&nbsp;: la réservation en ligne est simulée, aucune demande n’est envoyée.</p>
+          <p class="reservation__erreur" role="alert" id="res-erreur"></p>
+          <p class="reservation__retour" role="status"><strong>Réservation simulée.</strong> Sur le site final, votre demande partira à cette étape.</p>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <section class="section infos" id="infos" aria-labelledby="titre-infos">
+    <div class="cadre infos__grille">
+      <div class="infos__tete">
+        <p class="surtitre">Coordonnées</p>
+        <h2 class="titre" id="titre-infos">Nous trouver <em>à Monthey.</em></h2>
+        <p class="ouvert"><span class="pastille" aria-hidden="true"></span>Ouvert 7 jours sur 7</p>
+        <address class="adresse">
+          <p class="adresse__ligne"><span class="adresse__role">Adresse</span>Av. de la Gare 42<br>1870 Monthey</p>
+          <p class="adresse__ligne"><span class="adresse__role">Téléphone</span><a href="tel:+41244719333">024&nbsp;471&nbsp;93&nbsp;33</a></p>
+          <p class="adresse__ligne"><span class="adresse__role">Courriel</span><a href="mailto:info@brasserie-montheysanne.ch">info@brasserie-montheysanne.ch</a></p>
+        </address>
+        <a class="lien-or" href="https://www.google.com/maps/search/?api=1&amp;query=Av.+de+la+Gare+42%2C+1870+Monthey" target="_blank" rel="noopener">Itinéraire (Google Maps) <svg class="fleche" aria-hidden="true" focusable="false"><use href="#fleche"/></svg></a>
+      </div>
+
+      <div class="infos__horaires" id="horaires">
+        <h2 class="horaires__titre">Horaires</h2>
+        <dl class="horaires">
+          <div><dt>Lundi</dt><dd>10:00 à 15:00</dd></div>
+          <div><dt>Mardi</dt><dd>10:00 à 23:00</dd></div>
+          <div><dt>Mercredi</dt><dd>08:30 à 23:00</dd></div>
+          <div><dt>Jeudi</dt><dd>10:00 à 23:00</dd></div>
+          <div><dt>Vendredi et samedi</dt><dd>10:00 à 00:00</dd></div>
+          <div><dt>Dimanche</dt><dd>10:00 à 15:00</dd></div>
+        </dl>
+        <p class="horaires__note"><svg class="etoile" aria-hidden="true" focusable="false"><use href="#etoile"/></svg><span>Fermeture annuelle du 1er au 8 janvier 2027 inclus, réouverture le 9 janvier 2027.</span></p>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="pied">
+  <div class="cadre pied__int">
+    <img class="pied__logo" src="logo.svg" alt="Café Restaurant Brasserie Montheysanne" width="588" height="235" loading="lazy">
+    <p class="pied__ligne">Av. de la Gare 42, 1870 Monthey <svg class="etoile" aria-hidden="true" focusable="false"><use href="#etoile"/></svg> <a href="tel:+41244719333">024&nbsp;471&nbsp;93&nbsp;33</a> <svg class="etoile" aria-hidden="true" focusable="false"><use href="#etoile"/></svg> <a href="mailto:info@brasserie-montheysanne.ch">info@brasserie-montheysanne.ch</a></p>
+    <p class="pied__mention">© 2026 Brasserie Montheysanne. Préversion, maquette de travail.</p>
+  </div>
+</footer>
+
+<script>
+/* Confort seulement : referme le menu apres un choix, un clic ailleurs ou la touche Echap.
+   Sans script, le menu s'ouvre et se ferme par son bouton. Aucun appel reseau. */
+(function () {
+  var menu = document.querySelector('.menu');
+  if (!menu) return;
+  var form = document.getElementById('simulation');
+  if (form) {
+    var dateEl = document.getElementById('res-date');
+    var persEl = document.getElementById('res-personnes');
+    var erreur = document.getElementById('res-erreur');
+    var retour = form.querySelector('.reservation__retour');
+    var d = new Date(), m = String(d.getMonth() + 1).padStart(2, '0'), j = String(d.getDate()).padStart(2, '0');
+    if (dateEl) dateEl.min = d.getFullYear() + '-' + m + '-' + j;
+    var heureEl = document.getElementById('res-heure');
+    var soir = heureEl ? heureEl.querySelector('optgroup[label^="Soir"]') : null;
+    if (dateEl && soir) dateEl.addEventListener('change', function () {
+      var jour = dateEl.value ? new Date(dateEl.value + 'T12:00:00').getDay() : -1;
+      var ferme = (jour === 0 || jour === 1);
+      soir.disabled = ferme;
+      if (ferme && heureEl.selectedOptions[0] && heureEl.selectedOptions[0].parentNode === soir) heureEl.value = '';
+    });
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var msg = '';
+      if (dateEl && dateEl.value >= '2027-01-01' && dateEl.value <= '2027-01-08') {
+        msg = 'Nous sommes fermés du 1er au 8 janvier 2027 inclus. Réouverture le 9 janvier 2027 : choisissez une autre date.';
+      } else if (persEl && persEl.value === '7+') {
+        msg = 'Pour 7 personnes et plus, appelez-nous au 024 471 93 33.';
+      }
+      form.classList.toggle('a-erreur', msg !== '');
+      form.classList.toggle('est-envoye', msg === '');
+      var cible = msg ? erreur : retour;
+      if (erreur) erreur.textContent = msg;
+      if (cible) cible.scrollIntoView({ behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'center' });
+    });
+  }
+  menu.addEventListener('click', function (e) { if (e.target.closest('a')) menu.open = false; });
+  document.addEventListener('click', function (e) { if (menu.open && !menu.contains(e.target)) menu.open = false; });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && menu.open) { menu.open = false; menu.querySelector('summary').focus(); }
+  });
+})();
+</script>
+</body>
+</html>
