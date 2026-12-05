@@ -38,6 +38,7 @@
               <ul class="sousmenu__liste">
                 <li><a href="carte.html#carte">La carte</a></li>
                 <li><a href="carte.html#desserts">Desserts</a></li>
+                <li><a href="vins.html">Vins et boissons</a></li>
               </ul>
             </details>
           </li>
@@ -75,9 +76,9 @@
       </div>
     </div>
     <ul class="gages" aria-label="Nos repères">
-      <li>Fait maison</li>
+      <li class="gage-logo"><img src="photos/label-fait-maison.png" alt="Label Fait maison" width="290" height="520"></li>
       <li>Produits de la région</li>
-      <li class="gage-logo"><img src="photos/tripadvisor-travellers-choice-2025.png" alt="Tripadvisor Travellers’ Choice Awards 2025" width="200" height="220"></li>
+      <li class="gage-logo gage-logo--blanc"><img src="photos/tripadvisor-travellers-choice-2025.png" alt="Tripadvisor Travellers’ Choice Awards 2025" width="156" height="172"></li>
       <li><span class="pastille" aria-hidden="true"></span>Ouvert 7 jours sur 7</li>
     </ul>
   </section>
@@ -154,15 +155,37 @@
   </section>
 
   <section class="section chef" id="chef" aria-labelledby="titre-chef">
-    <div class="cadre chef__int">
+    <div class="cadre chef__int chef__int--photo">
       <div class="chef__tete">
         <p class="surtitre">Le chef</p>
         <h2 class="titre" id="titre-chef">Dalip Isufi, <em>votre restaurateur</em> et chef de cuisine passionné depuis plus de 21 ans</h2>
       </div>
+      <figure class="chef__portrait">
+        <div class="chef__cadre"><img src="photos/chef-dalip-isufi.jpg" alt="Dalip Isufi, chef de cuisine, en toque devant ses fourneaux" width="800" height="796" loading="lazy"></div>
+      </figure>
       <div class="chef__texte">
       <p class="phrase">Dalip Isufi, notre chef de cuisine à la Brasserie Montheysanne, apporte une touche d’excellence à chaque plat grâce à ses nombreuses années d’expérience et sa passion pour la cuisine de qualité.</p>
       <p class="phrase">Formé en Valais et reconnu pour son savoir-faire, il est le cœur créatif de notre cuisine, où il marie tradition et innovation pour le plaisir de vos papilles.</p>
       <p class="chef__mention">«&nbsp;Reconnu dans le Guide des Meilleures Tables du pays&nbsp;»</p>
+      <div class="chef__certif">
+        <img src="photos/grandes-tables-suisses.png" alt="Grandes Tables Suisses" width="800" height="250" loading="lazy">
+      </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section salle" id="salle" aria-labelledby="titre-salle">
+    <div class="cadre">
+      <div class="tete">
+        <p class="surtitre">La salle</p>
+        <h2 class="titre" id="titre-salle">La brasserie <em>en images.</em></h2>
+      </div>
+      <div class="galerie">
+        <figure><img src="photos/salle-table-longue.jpg" alt="Table dressée pour un groupe dans la salle, serviettes vert pomme" width="1200" height="900" loading="lazy"></figure>
+        <figure><img src="photos/salle-terrasse.jpg" alt="Terrasse couverte aux tables dressées" width="1200" height="900" loading="lazy"></figure>
+        <figure class="galerie__haute"><img src="photos/salle-table-brune.jpg" alt="Longue table dressée avec chemin de table brun et serviettes vertes" width="675" height="1200" loading="lazy"></figure>
+        <figure><img src="photos/salle-fete.jpg" alt="Salle décorée de ballons pour une fête, tables dressées" width="1200" height="900" loading="lazy"></figure>
+        <figure><img src="photos/salle-banquet.jpg" alt="Salle de banquet, longue table aux serviettes vertes" width="1200" height="900" loading="lazy"></figure>
       </div>
     </div>
   </section>
@@ -201,6 +224,25 @@
           </a>
         </li>
       </ul>
+    </div>
+  </section>
+
+  <section class="section avis" id="avis" aria-labelledby="titre-avis">
+    <div class="cadre">
+      <div class="tete">
+        <p class="surtitre">Avis clients</p>
+        <h2 class="titre" id="titre-avis">Ce que disent <em>nos clients.</em></h2>
+      </div>
+      <p class="avis__note"><strong>4,7</strong> sur 5 · 723 avis · Google 4,7 · Facebook 5,0 · Tripadvisor 4,9</p>
+      <ul class="avis__liste">
+        <li><blockquote><p>Décoration de la table magnifique, un service impeccable, selle de chevreuil flambée devant nous, le spectacle ! Tout était parfait.</p></blockquote><p class="avis__auteur">Josy</p></li>
+        <li><blockquote><p>Très bon restaurant. Qualité, quantité, service, accueil au top. Je recommande.</p></blockquote><p class="avis__auteur">Isabelle W.</p></li>
+        <li><blockquote><p>Merci pour votre accueil au petit soin. Tout était parfait et très bon.</p></blockquote><p class="avis__auteur">Samir O.</p></li>
+      </ul>
+      <p class="avis__liens">
+        <a class="lien-or" href="https://www.google.com/maps/place/?q=place_id:ChIJx5NoSu68jkcRlYFO4Y8fTrI" rel="noopener" target="_blank">Avis Google<span class="visuellement-cache"> (nouvel onglet)</span></a>
+        <a class="lien-or" href="https://www.tripadvisor.fr/Restaurant_Review-g1113403-d28024620-Reviews-Cafe_Restaurant_Brasserie_Montheysanne-Monthey_Canton_of_Valais_Swiss_Alps.html" rel="noopener" target="_blank">Avis Tripadvisor<span class="visuellement-cache"> (nouvel onglet)</span></a>
+      </p>
     </div>
   </section>
 
@@ -247,6 +289,7 @@
           <div><dt>Dimanche</dt><dd>10:00 à 15:00</dd></div>
         </dl>
         <p class="horaires__note"><svg class="etoile" aria-hidden="true" focusable="false"><use href="#etoile"/></svg><span>Fermeture annuelle du 1er au 8 janvier 2027 inclus, réouverture le 9 janvier 2027.</span></p>
+        <a class="lien-or" href="https://www.google.com/maps/search/?api=1&amp;query=Brasserie+Montheysanne+Av.+de+la+Gare+42+Monthey" rel="noopener" target="_blank">Itinéraire sur Google Maps<span class="visuellement-cache"> (nouvel onglet)</span></a>
         <a class="lien-or" href="reserver.html#horaires">Voir tous les horaires <svg class="fleche" aria-hidden="true" focusable="false"><use href="#fleche"/></svg></a>
       </div>
     </div>
@@ -275,5 +318,20 @@
   });
 })();
 </script>
+<details class="contact">
+  <summary class="contact__bulle"><svg class="contact__icone" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M4 4h16v12H9l-5 4z"/></svg><span>Contactez-nous</span></summary>
+  <div class="contact__fenetre" role="group" aria-label="Contactez-nous">
+    <p class="contact__nom">Brasserie Montheysanne</p>
+    <p class="contact__msg">Bonjour, comment pouvons-nous vous aider ?</p>
+    <a class="contact__reserver" href="reserver.html#contact">Réservez votre table ici</a>
+    <ul class="contact__canaux">
+      <li><a href="https://wa.me/41763808422" rel="noopener" target="_blank">WhatsApp<span class="visuellement-cache"> (nouvel onglet)</span></a></li>
+      <li><a href="reserver.html#contact">Formulaire de réservation</a></li>
+      <li><a href="tel:+41244719333">Téléphone</a></li>
+      <li><a href="mailto:info@brasserie-montheysanne.ch">Courriel</a></li>
+    </ul>
+  </div>
+</details>
+<script src="contact.js" defer></script>
 </body>
 </html>

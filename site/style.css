@@ -53,7 +53,7 @@
   --e-4: 6rem;
   --gouttiere: clamp(1.25rem, 5.5vw, 5rem);
   --large: 77.5rem;
-  --section: clamp(4.5rem, 10vw, 9rem);
+  --section: clamp(3.5rem, 7vw, 6rem);
 
   /* Formes */
   --rayon: 12px;
@@ -675,24 +675,36 @@ ul, ol { padding: 0; list-style: none; }
   z-index: 1;
   display: grid;
   place-items: center;
-  border-inline-start: 1px solid rgba(7, 20, 13, 0.28);
-  transition: background-color var(--duree) ease;
 }
-.bande__bouton::before {            /* deux barres : pause */
+.bande__bouton::before,
+.bande__bouton::after {
+  grid-area: 1 / 1;
   content: "";
-  width: 0.75rem;
-  height: 0.875rem;
-  border-inline: 0.2rem solid var(--nuit);
 }
-.bande__pause:checked + .bande__bouton::before {   /* triangle : reprise */
+.bande__bouton::before {            /* petit rond discret */
+  width: 2.25rem;
+  height: 2.25rem;
+  border: 1.5px solid rgba(7, 20, 13, 0.4);
+  border-radius: 50%;
+  transition: background-color var(--duree) ease, border-color var(--duree) ease;
+}
+.bande__bouton::after {             /* deux barres : pause */
+  width: 0.5rem;
+  height: 0.625rem;
+  border-inline: 0.15rem solid var(--nuit);
+  opacity: 0.8;
+}
+.bande__pause:checked + .bande__bouton::after {   /* triangle : reprise */
+  width: 0.55rem;
+  height: 0.65rem;
   border: 0;
   background: var(--nuit);
   clip-path: polygon(0 0, 100% 50%, 0 100%);
 }
-.bande__pause:hover + .bande__bouton { background: rgba(7, 20, 13, 0.1); }
-.bande__pause:focus-visible + .bande__bouton {
+.bande__pause:hover + .bande__bouton::before { background: rgba(7, 20, 13, 0.12); border-color: rgba(7, 20, 13, 0.65); }
+.bande__pause:focus-visible + .bande__bouton::before {
   outline: 3px solid var(--nuit);
-  outline-offset: -6px;
+  outline-offset: 3px;
 }
 .bande__pause:checked ~ .bande__fenetre .bande__piste { animation-play-state: paused; }
 /* Le même bouton arrête aussi le scintillement des étoiles : rien ne bouge sans pause possible */
@@ -1373,8 +1385,13 @@ body:has(.bande__pause:checked) .ouverture::before { animation-play-state: pause
   }
 }
 
-/* Logo Tripadvisor (repris du site actuel) sur plaque claire */
-.gages .gage-logo img { display: block; width: auto; height: 4.25rem; background: #f4efe4; border-radius: 6px; padding: .25rem .6rem; }
+/* Repères : logos repris du site actuel. Tripadvisor en blanc sans fond, label Fait maison en couleur */
+.gages .gage-logo { padding-block: 0.5rem; }
+.gages .gage-logo img { display: block; width: auto; height: 7.5rem; max-width: 100%; }
+.gages .gage-logo--blanc img { filter: brightness(0) invert(1); }
+@media (min-width: 62em) {
+  .gages li.gage-logo { min-height: 8rem; }
+}
 
 
 /* --------------------------------------------------------------------------
@@ -1551,3 +1568,105 @@ body:has(.bande__pause:checked) .ouverture::before { animation-play-state: pause
 }
 .invitation__contact { position: relative; }
 .invitation__contact .invitation__numero { margin-top: 0; }
+
+
+/* Bloc chef : photo cadrée (reprise du site actuel) et certification Grandes Tables Suisses */
+.chef__portrait { margin: 0; position: relative; }
+.chef__cadre {
+  position: relative;
+  margin: 0 0.75rem 0.75rem 0;
+  padding: 0.5rem;
+  border: 1px solid var(--or);
+  background: var(--foret);
+  box-shadow: 0.75rem 0.75rem 0 -0.0625rem rgba(201, 164, 92, 0.22), 0 24px 48px -24px rgba(0, 0, 0, 0.7);
+}
+.chef__cadre img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; object-position: 50% 28%; }
+.chef__certif { display: flex; align-items: center; gap: 1.25rem; margin-top: calc(var(--e) * 1.25); }
+.chef__certif img { display: block; width: 15rem; max-width: 100%; height: auto; filter: invert(1); mix-blend-mode: screen; flex: none; }
+.chef__certif p { margin: 0; color: var(--creme-douce); font-size: var(--t-petit); line-height: 1.4; }
+@media (min-width: 62em) {
+  .chef__int--photo { grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); align-content: start; row-gap: var(--e); }
+  .chef__int--photo .chef__portrait { grid-row: 1 / span 2; }
+  .chef__int--photo .chef__tete { grid-column: 2; }
+  .chef__int--photo .chef__texte { grid-column: 2; }
+}
+
+/* Éléments repris du site actuel : bulle de contact, vidéo, galerie de la salle, avis */
+.visuellement-cache {
+  position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0;
+  overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0;
+}
+
+.contact { position: fixed; z-index: 40; inset-block-end: 1rem; inset-inline-end: 1rem; max-width: calc(100vw - 2rem); }
+.contact__bulle {
+  display: flex; align-items: center; gap: 0.625rem; list-style: none; cursor: pointer;
+  min-height: var(--cible-confort); padding-inline: 1.25rem;
+  background: var(--foret); color: var(--creme); border: 1px solid var(--or); border-radius: 999px;
+  font-family: var(--police-texte); font-size: var(--t-petit); font-weight: 500; letter-spacing: 0.04em;
+  box-shadow: 0 12px 32px -10px rgba(0, 0, 0, 0.75);
+}
+.contact__bulle::-webkit-details-marker { display: none; }
+.contact__bulle:focus-visible, .contact__fenetre a:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
+.contact__icone { width: 1.25rem; height: 1.25rem; fill: var(--or-clair); flex: none; }
+.contact[open] .contact__bulle { border-color: var(--or-clair); }
+.contact__fenetre {
+  position: absolute; inset-block-end: calc(100% + 0.75rem); inset-inline-end: 0;
+  width: min(21rem, calc(100vw - 2rem)); padding: 1.25rem;
+  background: var(--foret); color: var(--creme); border: 1px solid var(--filet-fort); border-radius: 1rem;
+  box-shadow: 0 24px 60px -18px rgba(0, 0, 0, 0.85);
+}
+.contact__nom { margin: 0 0 0.75rem; font-family: var(--police-titre); font-size: 1.25rem; color: var(--or-clair); }
+.contact__msg { margin: 0 0 0.75rem; }
+.contact__reserver { display: inline-block; margin-bottom: 1rem; color: var(--or-clair); font-weight: 500; text-decoration: underline; text-underline-offset: 0.2em; }
+.contact__canaux { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem; }
+.contact__canaux a {
+  display: grid; place-items: center; min-height: var(--cible-confort); padding: 0.25rem 0.5rem; text-align: center;
+  border: 1px solid var(--filet-fort); border-radius: 0.75rem; color: var(--creme); font-size: var(--t-petit); line-height: 1.25;
+}
+.contact__canaux a:hover { background: rgba(232, 210, 154, 0.12); }
+
+.video { position: relative; aspect-ratio: 16 / 9; max-width: 40rem; margin-block: var(--e); background: var(--nuit); border: 1px solid var(--filet-fort); overflow: hidden; }
+.video__lien, .video__lecteur { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+.video__lien img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.video__bouton {
+  position: absolute; inset-inline-start: 1rem; inset-block-end: 1rem; display: flex; align-items: center; gap: 0.625rem;
+  min-height: var(--cible-confort); padding-inline: 1.25rem 1.5rem; background: rgba(7, 20, 13, 0.88); color: var(--creme);
+  border: 1px solid var(--or); border-radius: 999px; font-weight: 500;
+}
+.video__bouton svg { width: 1.25rem; height: 1.25rem; fill: var(--or-clair); }
+.video__lien:focus-visible { outline: 3px solid var(--focus); outline-offset: -6px; }
+
+.galerie { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.75rem; }
+.galerie figure { margin: 0; overflow: hidden; border: 1px solid var(--filet); }
+.galerie img { display: block; width: 100%; height: 100%; object-fit: cover; aspect-ratio: 4 / 3; }
+.galerie__haute { grid-column: 2; grid-row: 1 / span 2; }
+.galerie__haute img { aspect-ratio: auto; }
+@media (min-width: 48em) {
+  .galerie { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; }
+  .galerie__haute { grid-column: 3; }
+}
+
+.avis__note { margin: var(--e) 0; color: var(--or-clair); font-size: 1.125rem; }
+.avis__note strong { font-family: var(--police-titre); font-size: 2rem; font-weight: 500; }
+.avis__liste { list-style: none; margin: 0; padding: 0; display: grid; gap: 1rem; grid-template-columns: minmax(0, 1fr); }
+.avis__liste li { padding: 1.5rem; background: var(--foret); border: 1px solid var(--filet); border-radius: 0.75rem; }
+.avis__liste blockquote { margin: 0; font-family: var(--police-titre); font-style: italic; font-size: 1.125rem; line-height: 1.5; }
+.avis__liste blockquote p { margin: 0; }
+.avis__auteur { margin: 1rem 0 0; color: var(--or-clair); font-size: var(--t-petit); letter-spacing: 0.08em; text-transform: uppercase; }
+.avis__liens { display: flex; flex-wrap: wrap; gap: 0.75rem 2rem; margin-top: var(--e); }
+@media (min-width: 62em) { .avis__liste { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (prefers-reduced-motion: reduce) { .contact__bulle { transition: none; } }
+
+/* Bulle de contact : masquée tant que les repères du haut de l'accueil sont à l'écran, icône seule sur petit écran */
+.contact--masque:not([open]) { visibility: hidden; }
+@media (max-width: 39.99em) {
+  .contact__bulle { padding-inline: 0; width: var(--cible-confort); justify-content: center; }
+  .contact__bulle span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .contact__fenetre { max-width: calc(100vw - 2rem); }
+}
+
+/* Carte des boissons : colonnes qui peuvent rétrécir, lignes de prix qui passent à la ligne sur petit écran */
+.ardoise__colonnes { grid-template-columns: minmax(0, 1fr); }
+.ardoise__colonnes > * { min-width: 0; }
+@media (min-width: 62em) { .ardoise__colonnes { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.plat__nom { min-width: 0; overflow-wrap: anywhere; }
