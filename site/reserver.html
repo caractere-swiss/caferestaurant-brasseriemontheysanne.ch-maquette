@@ -88,7 +88,7 @@
           </div>
           <div class="champ">
             <label for="res-tel">Téléphone</label>
-            <input id="res-tel" type="tel" autocomplete="tel" inputmode="tel" pattern="[0-9+ .\-]{6,}" title="Numéro de téléphone : chiffres, espaces et + seulement" required>
+            <input id="res-tel" type="tel" autocomplete="tel" inputmode="tel" pattern="(?:\+|00)?\(?[0-9][0-9 .\-\(\)]{6,}" title="Numéro de téléphone : chiffres, espaces, + . - ( ) seulement" required>
           </div>
           <div class="champ">
             <label for="res-email">Courriel</label>
@@ -135,7 +135,7 @@
       <div class="infos__tete">
         <p class="surtitre">Coordonnées</p>
         <h2 class="titre" id="titre-infos">Nous trouver <em>à Monthey.</em></h2>
-        <p class="ouvert"><span class="pastille" aria-hidden="true"></span>Ouvert 7 jours sur 7</p>
+        <p class="ouvert"><span class="pastille" aria-hidden="true"></span>Ouvert du lundi au dimanche</p>
         <address class="adresse">
           <p class="adresse__ligne"><span class="adresse__role">Adresse</span>Av. de la Gare 42<br>1870 Monthey</p>
           <p class="adresse__ligne"><span class="adresse__role">Téléphone</span><a href="tel:+41244719333">024&nbsp;471&nbsp;93&nbsp;33</a></p>

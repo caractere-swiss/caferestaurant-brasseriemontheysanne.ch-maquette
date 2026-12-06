@@ -1691,3 +1691,5 @@ body:has(.bande__pause:checked) .ouverture::before { animation-play-state: pause
 .contact__canaux li { display: flex; }
 .contact__canaux a { flex: 1; }
 .contact__canaux a { justify-content: flex-start; padding-block: 0.75rem; }
+
+a.lien-or + a.lien-or { display: flex; width: fit-content; margin-block-start: 0.75rem; }
