@@ -34,7 +34,7 @@
           <li><a href="index.html"><svg class="etoile" aria-hidden="true" focusable="false"><use href="#etoile"/></svg>Accueil</a></li>
           <li class="menu__groupe">
             <details class="sousmenu">
-              <summary class="sousmenu__bouton"><svg class="etoile" aria-hidden="true" focusable="false"><use href="#etoile"/></svg>Menu</summary>
+              <summary class="sousmenu__bouton"><svg class="etoile" aria-hidden="true" focusable="false"><use href="#etoile"/></svg>Carte et boissons</summary>
               <ul class="sousmenu__liste">
                 <li><a href="carte.html#carte">La carte</a></li>
                 <li><a href="carte.html#desserts">Desserts</a></li>
@@ -56,7 +56,7 @@
 
     <div class="entete__droite">
       <a class="bouton bouton--filet bouton--petit entete__carte" href="carte.html">Carte</a>
-      <a class="bouton bouton--or bouton--petit" href="reserver.html#contact">Réserver</a>
+      <a class="bouton bouton--or bouton--petit" href="tel:+41244719333">Appeler</a>
     </div>
   </div>
 </header>
@@ -68,13 +68,14 @@
         <div class="invitation__texte">
           <p class="surtitre">Contact et réservation</p>
           <h1 class="titre" id="titre-reserver">Réservez <em>votre table.</em></h1>
-          <p class="chapeau chapeau--gauche">Remplissez la demande ou appelez-nous. Pour les menus de fêtes, la réservation est vivement conseillée.</p>
+          <p class="chapeau chapeau--gauche">Remplissez la demande ou <span class="nobr">appelez-nous</span>. Pour les menus de fêtes, la réservation est vivement conseillée.</p>
           <p class="invitation__numero"><span class="invitation__role">Par téléphone</span><a href="tel:+41244719333">024&nbsp;471&nbsp;93&nbsp;33</a></p>
           <p class="invitation__courriel"><span class="invitation__role">Par courriel</span><a href="mailto:info@brasserie-montheysanne.ch">info@brasserie-montheysanne.ch</a></p>
         </div>
 
         <form class="reservation" id="simulation" action="#simulation" method="get">
           <svg class="etoile reservation__etoile" aria-hidden="true" focusable="false"><use href="#etoile"/></svg>
+          <p class="reservation__requis">Tous les champs sont obligatoires, sauf le message.</p>
           <div class="champ-duo">
           <div class="champ">
             <label for="res-prenom">Prénom</label>
@@ -164,6 +165,15 @@
   <div class="cadre pied__int">
     <img class="pied__logo" src="logo.svg" alt="Café Restaurant Brasserie Montheysanne" width="588" height="235" loading="lazy">
     <p class="pied__ligne">Av. de la Gare 42, 1870 Monthey <svg class="etoile" aria-hidden="true" focusable="false"><use href="#etoile"/></svg> <a href="tel:+41244719333">024&nbsp;471&nbsp;93&nbsp;33</a> <svg class="etoile" aria-hidden="true" focusable="false"><use href="#etoile"/></svg> <a href="mailto:info@brasserie-montheysanne.ch">info@brasserie-montheysanne.ch</a></p>
+    <nav class="pied__nav" aria-label="Pied de page">
+      <ul>
+        <li><a href="carte.html">La carte</a></li>
+        <li><a href="vins.html">Vins et boissons</a></li>
+        <li><a href="plats-du-jour.html">Plats du jour</a></li>
+        <li><a href="fetes.html">Menus de fêtes</a></li>
+        <li><a href="reserver.html">Réserver</a></li>
+      </ul>
+    </nav>
     <p class="pied__mention">© 2026 Brasserie Montheysanne. Préversion, maquette de travail.</p>
   </div>
 </footer>
@@ -202,6 +212,7 @@
       form.classList.toggle('est-envoye', msg === '');
       var cible = msg ? erreur : retour;
       if (erreur) erreur.textContent = msg;
+      if (cible) { cible.setAttribute('tabindex', '-1'); cible.focus({ preventScroll: true }); }
       if (cible) cible.scrollIntoView({ behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'center' });
     });
   }
@@ -216,7 +227,7 @@
   <summary class="contact__bulle"><svg class="contact__icone" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M4 4h16v12H9l-5 4z"/></svg><span>Contactez-nous</span></summary>
   <div class="contact__fenetre" role="group" aria-label="Contactez-nous">
     <p class="contact__nom">Brasserie Montheysanne</p>
-    <p class="contact__msg">Bonjour, comment pouvons-nous vous aider ?</p>
+    <p class="contact__msg">Bonjour, comment pouvons-nous vous aider&nbsp;?</p>
     <a class="contact__reserver" href="reserver.html#contact">Réservez votre table ici</a>
     <ul class="contact__canaux">
       <li><a href="https://wa.me/41763808422" rel="noopener" target="_blank">WhatsApp<span class="visuellement-cache"> (nouvel onglet)</span></a></li>

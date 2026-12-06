@@ -1548,7 +1548,7 @@ body:has(.bande__pause:checked) .ouverture::before { animation-play-state: pause
 
 /* Plats du jour : la carte seule est centrée */
 @media (min-width: 1045px) {
-  .billets--un { grid-template-columns: minmax(0, 40rem); justify-content: center; }
+  .billets--un { grid-template-columns: minmax(0, 40rem); justify-content: start; }
 }
 .plat__points { min-width: 1.5rem; }
 
@@ -1670,3 +1670,20 @@ body:has(.bande__pause:checked) .ouverture::before { animation-play-state: pause
 .ardoise__colonnes > * { min-width: 0; }
 @media (min-width: 62em) { .ardoise__colonnes { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 .plat__nom { min-width: 0; overflow-wrap: anywhere; }
+
+/* Reprise 06.12 : audits finaux technique et visuel */
+.nobr { white-space: nowrap; }
+.billets--un { justify-content: start; }
+.reservation__requis { color: var(--creme-douce); font-size: var(--t-petit); }
+.reservation__erreur:focus, .reservation__retour:focus { outline: none; }
+.cta-fin { padding-block: var(--section); text-align: center; }
+.cta-fin__texte { margin-bottom: var(--e-2); font-family: var(--police-titre); font-size: clamp(1.5rem, 4vw, 2.25rem); font-weight: 400; }
+.pied__nav ul { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.5rem 1.5rem; margin: 0 0 var(--e-2); padding: 0; list-style: none; }
+.pied__nav a { color: var(--creme-douce); text-underline-offset: 0.2em; }
+.contact { transition: opacity 0.2s; }
+@media (max-width: 39.99em) { .contact--defile:not([open]) { opacity: 0; pointer-events: none; } }
+@media (min-width: 62em) {
+  .ardoise__colonnes--flux { display: block; column-count: 3; column-gap: clamp(2rem, 4vw, 3.5rem); max-width: none; }
+  .ardoise__colonnes--flux > * { break-inside: avoid; margin-bottom: var(--e-2); }
+  .invitation__texte { align-self: start; position: sticky; top: 6rem; }
+}
